@@ -108,3 +108,9 @@ h2 { font-size: 17px; }
   #tabs { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+/* Between the phone and desktop layouts the diagram would otherwise fill the card. */
+#links {
+  max-width: 280px;
+  margin-inline: auto;
+}
