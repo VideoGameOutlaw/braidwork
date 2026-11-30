@@ -1,0 +1,26 @@
+{
+  "name": "braidwork",
+  "version": "0.1.0",
+  "description": "A collaborative rich-text CRDT engine with a live lab page",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "exports": { ".": "./src/engine/index.ts" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --test \"tests/*.test.ts\"",
+    "fuzz": "FUZZ_RUNS=20000 node --test tests/fuzz.test.ts",
+    "bench": "node --expose-gc bench/bench.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:browser": "node tests/browser/lab.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "playwright": "1.65.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

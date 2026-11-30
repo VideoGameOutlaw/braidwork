@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braidwork</title>
+<meta name="description" content="Four rich text editors woven together by a CRDT, on a network you can break.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 4C8 4 8 12 14 12' stroke='%2334507f' stroke-width='3' fill='none'/%3E%3Cpath d='M2 12C8 12 8 4 14 4' stroke='%23b0402c' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <h1>Braidwork</h1>
+  <p class="lede">Four copies of one text, woven together by a CRDT.</p>
+  <div id="demos" role="group" aria-label="Scripted demos"></div>
+</header>
+<main>
+  <section class="loom" aria-label="History">
+    <canvas id="braid" aria-label="Operation graph drawn as a braid. Drag to travel through history."></canvas>
+    <div class="scrubber">
+      <label for="scrub">History</label>
+      <input id="scrub" type="range" min="0" max="1" value="1">
+      <output id="where">now</output>
+      <button id="live">Back to now</button>
+    </div>
+    <p id="caption" aria-live="polite">Threads cross where they merge. Round beads insert, hollow beads delete, lozenges format, and a ring ties in another thread's work.</p>
+  </section>
+  <div id="editors"></div>
+  <div class="lower">
+    <section class="card links">
+      <h2>Links</h2><span id="agree">All four agree</span>
+      <div class="links-body">
+        <div id="links"></div>
+        <div class="knobs">
+          <label>Latency <output id="latency-out"></output><input id="latency" type="range" min="0" max="3000" step="50" value="250"></label>
+          <label>Loss <output id="loss-out"></output><input id="loss" type="range" min="0" max="80" step="5" value="0"></label>
+          <div class="buttons"><button id="split">Split in two</button><button id="alone">Cut all</button><button id="heal">Tie all</button></div>
+        </div>
+      </div>
+      <p id="stats"></p>
+    </section>
+    <section class="card cloth-card">
+      <h2 id="cloth-title">The cloth, as woven</h2>
+      <div id="cloth" tabindex="0"></div>
+    </section>
+    <section class="card tree-card">
+      <div class="tree-head"><h2>Block tree</h2><div id="tabs" role="group" aria-label="Whose tree"></div><button id="gc" title="Remove tombstones that every peer has acknowledged">Collect</button></div>
+      <div id="tree"></div>
+      <p id="detail"></p>
+    </section>
+  </div>
+</main>
+<script type="module" src="/src/lab/main.ts"></script>
+</body>
+</html>
